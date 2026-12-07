@@ -6,7 +6,7 @@ mavenPublish               = "0.37.0"
 kotlinSerializationPlugin = "2.4.21"
 kotlinxSerialization    = "1.13.0"
 kotlinxCoroutines       = "1.11.0"
-kotlin-reflect          = "2.4.21"
+kotlin-reflect          = "2.5.0"
 
 # ── gRPC / Protobuf ───────────────────────────────────────────────────────────
 grpc                    = "1.86.0"
