@@ -3,7 +3,7 @@
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin-jvm                 = "2.4.21"
 mavenPublish               = "0.37.0"
-kotlinSerializationPlugin = "2.4.21"
+kotlinSerializationPlugin = "2.5.0"
 kotlinxSerialization    = "1.13.0"
 kotlinxCoroutines       = "1.11.0"
 kotlin-reflect          = "2.4.21"
