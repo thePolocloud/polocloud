@@ -2,6 +2,7 @@ package de.polocloud.updater
 
 import de.polocloud.common.version.PolocloudReleaseChannel
 import de.polocloud.common.version.PolocloudVersion
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -81,6 +82,16 @@ class UpdateCheckerTest {
 
         assertTrue(message.contains("new PoloCloud version"))
         assertTrue(message.contains("3.0.2"))
+    }
+
+    @Test
+    fun `a snapshot node skips tags with unknown channels`() {
+        val update = UpdateChecker.findAvailableUpdate(
+            version(3, 0, 1, PolocloudReleaseChannel.SNAPSHOT),
+            listOf(release("v9.0.0-preview.1"), release("v3.0.2-SNAPSHOT.2")),
+        )
+
+        assertEquals("v3.0.2-SNAPSHOT.2", update?.release?.tagName)
     }
 
     @Test
