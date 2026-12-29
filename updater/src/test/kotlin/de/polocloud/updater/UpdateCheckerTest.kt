@@ -95,6 +95,25 @@ class UpdateCheckerTest {
     }
 
     @Test
+    fun `mixed numeric and commit builds select the same release in every order`() {
+        val current = version(3, 0, 1, PolocloudReleaseChannel.DEV)
+        val builds = listOf("2", "10", "1abc234").map { release("v3.0.2-dev.$it") }
+        for (start in builds.indices) {
+            val rotated = builds.drop(start) + builds.take(start)
+            assertEquals(builds.last(), UpdateChecker.findAvailableUpdate(current, rotated)?.release)
+        }
+    }
+
+    @Test
+    fun `numeric builds are ordered by value beyond the Int range`() {
+        val current = version(3, 0, 1, PolocloudReleaseChannel.DEV)
+        val newest = release("v3.0.2-dev.3000000000")
+        val update = UpdateChecker.findAvailableUpdate(current, listOf(newest, release("v3.0.2-dev.999999999")))
+
+        assertEquals(newest, update?.release)
+    }
+
+    @Test
     fun `handles no releases gracefully`() {
         val message = UpdateChecker.evaluate(version(3, 0, 1), emptyList())
 
