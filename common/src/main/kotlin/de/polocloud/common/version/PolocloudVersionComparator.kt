@@ -7,7 +7,7 @@ package de.polocloud.common.version
  * 2. Minor version
  * 3. Patch version
  * 4. Channel stability ([PolocloudReleaseChannel.priority] — higher = more stable)
- * 5. Build number (numeric if possible, lexicographic fallback)
+ * 5. Numeric builds by value, followed by textual build identifiers in lexicographic order
  */
 internal object PolocloudVersionComparator {
 
@@ -17,11 +17,13 @@ internal object PolocloudVersionComparator {
         a.patch.compareTo(b.patch).takeIf { it != 0 }?.let { return it }
         a.channel.priority.compareTo(b.channel.priority).takeIf { it != 0 }?.let { return it }
 
-        val aBuild = a.build.toIntOrNull()
-        val bBuild = b.build.toIntOrNull()
+        val aBuild = a.build.toBigIntegerOrNull()
+        val bBuild = b.build.toBigIntegerOrNull()
 
         return when {
             aBuild != null && bBuild != null -> aBuild.compareTo(bBuild)
+            aBuild != null -> -1
+            bBuild != null -> 1
             else -> a.build.compareTo(b.build)
         }
     }
