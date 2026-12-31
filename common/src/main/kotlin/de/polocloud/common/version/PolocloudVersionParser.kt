@@ -37,7 +37,7 @@ object PolocloudVersionParser {
                 major.toInt(),
                 minor.toInt(),
                 patch.toInt(),
-                PolocloudReleaseChannel.fromString(channel),
+                PolocloudReleaseChannel.valueOf(channel.uppercase()),
                 build
             )
         }
